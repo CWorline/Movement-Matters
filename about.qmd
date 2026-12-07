@@ -14,14 +14,16 @@ The BRFSS collects self-reported information on health behaviors and chronic con
 
 The original 2024 dataset included records from U.S. states, Washington, D.C., and participating U.S. territories. Records from Puerto Rico, Guam, and the U.S. Virgin Islands were excluded to focus the analysis on U.S. states and Washington, D.C. After applying this geographic filter, **450,353 respondents** remained across **49 states and Washington, D.C.**, with Tennessee excluded as it was not represented in the analyzed 2024 file.
 
-## Variables selected and recoded
+## Variables selected and recorded
 
 Obesity was defined as a body mass index (BMI) of **30.0 kg/m² or greater** based on the BRFSS calculated BMI category. Since BMI is derived from self-reported height and weight, weight classifications may be subject to reporting error.
 
 Leisure-time physical inactivity was defined using the BRFSS physical activity indicator and captures leisure-time movement specifically, rather than occupational activity or total daily movement.
 
+**Table A1. Study Variables, BRFSS Source Codes, and Data Preparation Procedures**
+
 | Source variable | Use in this project | Preparation |
-|:---|:---|:---|
+|:-----------------------|:-----------------------|:-----------------------|
 | `_TOTINDA` | Leisure-time inactivity | Code 1 → active (0); code 2 → inactive (1); other/missing → NA |
 | `_BMI5CAT` | Obesity | BMI categories 1–3 → not obese (0); category 4 → obese (1); other/missing → NA |
 | `_AGE_G` | Age group | Six categories: 18–24, 25–34, 35–44, 45–54, 55–64, 65+ |
@@ -39,32 +41,42 @@ Missing and nonclassifiable values were identified and excluded prior to analysi
 
 Prior to fitting regression models, the source variables were inspected for response distributions, missing values, age-group composition, and geographic coverage. The summary tables below highlight key data preparation checkpoints and initial descriptive findings.
 
-### Sample preparation
+### Sample Selection
 
-| Processing stage                               | Respondents |
+The original 2024 Behavioral Risk Factor Surveillance System (BRFSS) dataset contained 457,670 respondents. After applying the geographic restrictions for this analysis, 450,353 respondents remained. Records missing or unclassifiable on either primary study measure—leisure-time physical inactivity or obesity classification—were excluded from the complete-case analysis.
+
+**Table A2. Sample Selection and Final Analytical Sample for the 2024 BRFSS**
+
+| Data-cleaning stage                            | Respondents |
 |:-----------------------------------------------|------------:|
-| Original 2024 BRFSS public-use file            |     457,670 |
-| After excluding participating U.S. territories |     450,353 |
-| Final complete-case analysis sample            |     406,723 |
+| Original 2024 BRFSS dataset                    |     457,670 |
+| After geographic restrictions                  |     450,353 |
+| Excluded due to missing either primary measure |      43,630 |
+| **Final complete-case analytical sample**      | **406,723** |
 
-Overall, **43,630 records** were excluded due to incomplete data, leaving **90.3%** of the geographically restricted sample for complete-case analysis.
+*Note:* The exclusion count refers to unique respondents missing at least one of the two primary measures. It is not the sum of the separate missing values count because some respondents were missing both measures.
 
-### Missingness in key variables
+## Missing Values in Key Variables
+
+**Table A3. Missing Values in Key Study Variables Among Geographically Eligible BRFSS Respondents, 2024.**
 
 | Measure | Missing or unclassifiable records | Percentage of geographically restricted sample |
-|:---|---:|---:|
-| Physical inactivity | 1,315 | 0.29% |
-| Obesity classification | 43,037 | 9.56% |
-| Both measures | 293 | 0.07% |
+|:-----------------------|-----------------------:|-----------------------:|
+| Physical inactivity | 1,309 | 0.29% |
+| Obesity classification | 42,611 | 9.46% |
+| Both measures | 290 | 0.06% |
+| Missing either measure (unique records) | 43,630 | 9.69% |
 
-*Note: Missingness categories overlap and should not be summed directly; additional eligibility checks for demographic and survey design variables were also applied.*
+: *Note:* Percentages use the geographically restricted sample (N = 450,353) as the denominator. Missing values categories overlap and should not be summed directly. The number missing either measure is calculated as 1,309 + 42,611 − 290 = 43,630; subtracting this from 450,353 yields the final analytical sample of 406,723.
 
-Missing obesity classifications accounted for the vast majority of exclusions among the primary study measures.
+Missing obesity classifications accounted for the majority of exclusions among the primary study measures (42,611 records; 9.46%). Physical inactivity had substantially less missing values (1,309 records; 0.29%). After accounting for respondents missing both measures, 43,630 unique respondents were excluded, leaving 406,723 complete cases for analysis.
 
 ### Initial prevalence comparisons
 
+**Table A4. Survey-Weighted Prevalence of Physical Inactivity and Obesity Among U.S. Adults, BRFSS 2024**
+
 | Population measure | Survey-weighted prevalence | 95% confidence interval |
-|:---|---:|:---|
+|:-----------------------|-----------------------:|:-----------------------|
 | Leisure-time physical inactivity | 21.7% | 21.4%–22.0% |
 | Obesity | 33.1% | 32.8%–33.4% |
 
@@ -93,6 +105,8 @@ Several methodological limitations should be considered when interpreting these 
 - **Sample representativeness:** Excluding records with missing data (**9.7%** of the filtered sample) may introduce selection bias, and findings do not generalize to Tennessee, which was absent from the analyzed 2024 dataset.
 
 - **Unmeasured confounding:** Adjusting for age group and sex does not account for other potential confounders, such as socioeconomic status, dietary habits, underlying health conditions, or neighborhood access to physical activity resources.
+
+- **Survey variance estimation:** The national analysis used a stratified respondent-level survey-design approximation with adjustments for single-PSU strata. The variance specification requires further methodological confirmation; therefore, confidence intervals and statistical tests should be interpreted cautiously.
 
 ## References
 

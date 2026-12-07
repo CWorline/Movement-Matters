@@ -33,7 +33,7 @@ Analyses were conducted in R using the BRFSS final survey weight (`_LLCPWT`) and
 
 Survey-weighted prevalence estimates and 95% confidence intervals (CIs)—which provide a plausible range of values for the true population parameter—were calculated overall and across demographic subgroups. Survey-weighted logistic regression was then used to estimate adjusted **odds ratios** (**ORs**) and 95% CIs for the association between physical inactivity and obesity after controlling for age group and sex. An OR greater than 1.0 indicates higher odds of obesity compared with the physically active reference group (note that odds ratios are not equivalent to prevalence or risk ratios). Separate interaction models evaluated whether this association varied by age group or sex, using Wald tests to assess interaction terms.
 
-*Further details on data acquisition, cleaning rules, variable coding, survey specifications, and limitations are available on the **About the Data** page.*
+*Further details on data acquisition, cleaning rules, variable coding, survey specifications, and limitations are available on the [**About the Data**](about.qmd) page.*
 
 ## Results
 

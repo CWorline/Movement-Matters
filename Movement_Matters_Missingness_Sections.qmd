@@ -1,0 +1,25 @@
+## Sample Selection
+
+The original 2024 Behavioral Risk Factor Surveillance System (BRFSS) dataset contained 457,670 respondents. After applying the geographic restrictions for this analysis, 450,353 respondents remained. Records missing or unclassifiable on either primary study measure—leisure-time physical inactivity or obesity classification—were excluded from the complete-case analysis.
+
+| Data-cleaning stage | Respondents |
+|:--|--:|
+| Original 2024 BRFSS dataset | 457,670 |
+| After geographic restrictions | 450,353 |
+| Excluded due to missing either primary measure | 43,630 |
+| **Final complete-case analytical sample** | **406,723** |
+
+*Note:* The exclusion count refers to unique respondents missing at least one of the two primary measures. It is not the sum of the separate missingness counts because some respondents were missing both measures.
+
+## Missing Values in Key Variables
+
+| Measure | Missing or unclassifiable records | Percentage of geographically restricted sample |
+|:--|--:|--:|
+| Physical inactivity | 1,309 | 0.29% |
+| Obesity classification | 42,611 | 9.46% |
+| Both measures | 290 | 0.06% |
+| Missing either measure (unique records) | 43,630 | 9.69% |
+
+*Note:* Percentages use the geographically restricted sample (N = 450,353) as the denominator. Missingness categories overlap and should not be summed directly. The number missing either measure is calculated as 1,309 + 42,611 − 290 = 43,630; subtracting this from 450,353 yields the final analytical sample of 406,723.
+
+Missing obesity classifications accounted for the majority of exclusions among the primary study measures (42,611 records; 9.46%). Physical inactivity had substantially less missingness (1,309 records; 0.29%). After accounting for respondents missing both measures, 43,630 unique respondents were excluded, leaving 406,723 complete cases for analysis.

@@ -351,4 +351,3 @@ print(file.path("figures", expected_figures))
 message(
   "All four interactive visualizations created successfully."
 )
-
