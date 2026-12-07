@@ -120,11 +120,20 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#data-source" id="toc-data-source" class="nav-link active" data-scroll-target="#data-source">Data Source</a></li>
-  <li><a href="#data-acquisition" id="toc-data-acquisition" class="nav-link" data-scroll-target="#data-acquisition">Data Acquisition</a></li>
-  <li><a href="#data-cleaning-and-preparation" id="toc-data-cleaning-and-preparation" class="nav-link" data-scroll-target="#data-cleaning-and-preparation">Data Cleaning and Preparation</a></li>
-  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
-  <li><a href="#survey-design" id="toc-survey-design" class="nav-link" data-scroll-target="#survey-design">Survey Design</a></li>
+  <li><a href="#data-source-and-acquisition" id="toc-data-source-and-acquisition" class="nav-link active" data-scroll-target="#data-source-and-acquisition">Data source and acquisition</a></li>
+  <li><a href="#geographic-restriction" id="toc-geographic-restriction" class="nav-link" data-scroll-target="#geographic-restriction">Geographic Restriction</a></li>
+  <li><a href="#variables-selected-and-recoded" id="toc-variables-selected-and-recoded" class="nav-link" data-scroll-target="#variables-selected-and-recoded">Variables selected and recoded</a></li>
+  <li><a href="#missing-data-and-analytic-sample" id="toc-missing-data-and-analytic-sample" class="nav-link" data-scroll-target="#missing-data-and-analytic-sample">Missing data and analytic sample</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory data analysis</a>
+  <ul class="collapse">
+  <li><a href="#sample-preparation" id="toc-sample-preparation" class="nav-link" data-scroll-target="#sample-preparation">Sample preparation</a></li>
+  <li><a href="#missingness-in-key-variables" id="toc-missingness-in-key-variables" class="nav-link" data-scroll-target="#missingness-in-key-variables">Missingness in key variables</a></li>
+  <li><a href="#initial-prevalence-comparisons" id="toc-initial-prevalence-comparisons" class="nav-link" data-scroll-target="#initial-prevalence-comparisons">Initial prevalence comparisons</a></li>
+  <li><a href="#geographic-and-demographic-exploration" id="toc-geographic-and-demographic-exploration" class="nav-link" data-scroll-target="#geographic-and-demographic-exploration">Geographic and demographic exploration</a></li>
+  </ul></li>
+  <li><a href="#survey-design-and-analysis" id="toc-survey-design-and-analysis" class="nav-link" data-scroll-target="#survey-design-and-analysis">Survey design and analysis</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
@@ -134,6 +143,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">About the Data</h1>
+<p class="subtitle lead">Acquisition, preparation, exploration, and survey methodology</p>
 </div>
 
 
@@ -150,25 +160,203 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="data-source" class="level2">
-<h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
-<p>The dataset for this project comes from the 2024 Behavioral Risk Factor Surveillance System (BRFSS), conducted by the CDC.</p>
+<section id="data-source-and-acquisition" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-and-acquisition">Data source and acquisition</h2>
+<p>This report analyzes data from the 2024 Behavioral Risk Factor Surveillance System (BRFSS), a CDC-coordinated, cross-sectional telephone survey of noninstitutionalized U.S. adults aged 18 and older. The public-use annual dataset—containing <strong>457,670 records</strong>—was obtained in SAS transport (.XPT) format from the <a href="https://www.cdc.gov/brfss/annual_data/annual_data.htm">CDC BRFSS annual data website</a> and imported into R for cleaning and analysis.</p>
+<p>The BRFSS collects self-reported information on health behaviors and chronic conditions, meaning this evaluation relies on observational survey data rather than an experimental design. In addition, the physical activity measure captures leisure-time physical inactivity specifically.</p>
 </section>
-<section id="data-acquisition" class="level2">
-<h2 class="anchored" data-anchor-id="data-acquisition">Data Acquisition</h2>
-<p>This section will describe how the original dataset was obtained.</p>
+<section id="geographic-restriction" class="level2">
+<h2 class="anchored" data-anchor-id="geographic-restriction">Geographic Restriction</h2>
+<p>The original 2024 dataset included records from U.S. states, Washington, D.C., and participating U.S. territories. Records from Puerto Rico, Guam, and the U.S. Virgin Islands were excluded to focus the analysis on U.S. states and Washington, D.C. After applying this geographic filter, <strong>450,353 respondents</strong> remained across <strong>49 states and Washington, D.C.</strong>, with Tennessee excluded as it was not represented in the analyzed 2024 file.</p>
 </section>
-<section id="data-cleaning-and-preparation" class="level2">
-<h2 class="anchored" data-anchor-id="data-cleaning-and-preparation">Data Cleaning and Preparation</h2>
-<p>This section will document variable selection, recoding, missing values, and data preparation.</p>
+<section id="variables-selected-and-recoded" class="level2">
+<h2 class="anchored" data-anchor-id="variables-selected-and-recoded">Variables selected and recoded</h2>
+<p>Obesity was defined as a body mass index (BMI) of <strong>30.0 kg/m² or greater</strong> based on the BRFSS calculated BMI category. Since BMI is derived from self-reported height and weight, weight classifications may be subject to reporting error.</p>
+<p>Leisure-time physical inactivity was defined using the BRFSS physical activity indicator and captures leisure-time movement specifically, rather than occupational activity or total daily movement.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source variable</th>
+<th style="text-align: left;">Use in this project</th>
+<th style="text-align: left;">Preparation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>_TOTINDA</code></td>
+<td style="text-align: left;">Leisure-time inactivity</td>
+<td style="text-align: left;">Code 1 → active (0); code 2 → inactive (1); other/missing → NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>_BMI5CAT</code></td>
+<td style="text-align: left;">Obesity</td>
+<td style="text-align: left;">BMI categories 1–3 → not obese (0); category 4 → obese (1); other/missing → NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>_AGE_G</code></td>
+<td style="text-align: left;">Age group</td>
+<td style="text-align: left;">Six categories: 18–24, 25–34, 35–44, 45–54, 55–64, 65+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>SEXVAR</code></td>
+<td style="text-align: left;">Sex</td>
+<td style="text-align: left;">Code 1 → Male; code 2 → Female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>_STATE</code></td>
+<td style="text-align: left;">Geography</td>
+<td style="text-align: left;">State FIPS identifier used for geographic restriction and mapping</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>_LLCPWT</code></td>
+<td style="text-align: left;">Survey weight</td>
+<td style="text-align: left;">Final respondent weight</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>_STSTR</code></td>
+<td style="text-align: left;">Survey strata</td>
+<td style="text-align: left;">Stratification identifier</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>_PSU</code></td>
+<td style="text-align: left;">Sampling unit diagnostic</td>
+<td style="text-align: left;">Examined in survey-design diagnostics</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="missing-data-and-analytic-sample" class="level2">
+<h2 class="anchored" data-anchor-id="missing-data-and-analytic-sample">Missing data and analytic sample</h2>
+<p>Missing and nonclassifiable values were identified and excluded prior to analysis. The final analytic sample retained respondents with complete data for leisure-time physical inactivity, obesity, age group, and sex, along with valid positive survey weights and sampling design variables. Removing <strong>43,630 records</strong> with incomplete information reduced the geographically restricted sample of <strong>450,353</strong> to a final complete-case sample of <strong>406,723 respondents</strong> (<strong>90.3%</strong>).</p>
 </section>
 <section id="exploratory-data-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h2>
-<p>Exploratory plots and descriptive summaries will be presented here.</p>
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory data analysis</h2>
+<p>Prior to fitting regression models, the source variables were inspected for response distributions, missing values, age-group composition, and geographic coverage. The summary tables below highlight key data preparation checkpoints and initial descriptive findings.</p>
+<section id="sample-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="sample-preparation">Sample preparation</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Processing stage</th>
+<th style="text-align: right;">Respondents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original 2024 BRFSS public-use file</td>
+<td style="text-align: right;">457,670</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">After excluding participating U.S. territories</td>
+<td style="text-align: right;">450,353</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Final complete-case analysis sample</td>
+<td style="text-align: right;">406,723</td>
+</tr>
+</tbody>
+</table>
+<p>Overall, <strong>43,630 records</strong> were excluded due to incomplete data, leaving <strong>90.3%</strong> of the geographically restricted sample for complete-case analysis.</p>
 </section>
-<section id="survey-design" class="level2">
-<h2 class="anchored" data-anchor-id="survey-design">Survey Design</h2>
-<p>This section will explain the survey weights and design variables used in the analysis.</p>
+<section id="missingness-in-key-variables" class="level3">
+<h3 class="anchored" data-anchor-id="missingness-in-key-variables">Missingness in key variables</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: right;">Missing or unclassifiable records</th>
+<th style="text-align: right;">Percentage of geographically restricted sample</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Physical inactivity</td>
+<td style="text-align: right;">1,315</td>
+<td style="text-align: right;">0.29%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Obesity classification</td>
+<td style="text-align: right;">43,037</td>
+<td style="text-align: right;">9.56%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Both measures</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">0.07%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note: Missingness categories overlap and should not be summed directly; additional eligibility checks for demographic and survey design variables were also applied.</em></p>
+<p>Missing obesity classifications accounted for the vast majority of exclusions among the primary study measures.</p>
+</section>
+<section id="initial-prevalence-comparisons" class="level3">
+<h3 class="anchored" data-anchor-id="initial-prevalence-comparisons">Initial prevalence comparisons</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Population measure</th>
+<th style="text-align: right;">Survey-weighted prevalence</th>
+<th style="text-align: left;">95% confidence interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Leisure-time physical inactivity</td>
+<td style="text-align: right;">21.7%</td>
+<td style="text-align: left;">21.4%–22.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Obesity</td>
+<td style="text-align: right;">33.1%</td>
+<td style="text-align: left;">32.8%–33.4%</td>
+</tr>
+</tbody>
+</table>
+<p>Preliminary comparisons also indicated that obesity prevalence differed noticeably between physically active and inactive adults.</p>
+</section>
+<section id="geographic-and-demographic-exploration" class="level3">
+<h3 class="anchored" data-anchor-id="geographic-and-demographic-exploration">Geographic and demographic exploration</h3>
+<p>Prior to modeling, the original age-group and sex categories were inspected to verify response coding and distributions. State FIPS codes were also reviewed after applying the geographic filter to confirm complete coverage across <strong>49 states and Washington, D.C.</strong></p>
+</section>
+</section>
+<section id="survey-design-and-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="survey-design-and-analysis">Survey design and analysis</h2>
+<p>Complex survey analyses were conducted in R using the <code>survey</code> package, incorporating the BRFSS final sampling weight (<code>_LLCPWT</code>) and stratification variable (<code>_STSTR</code>). To preserve proper variance estimation across domains, the survey design object was constructed on the geographically restricted population before subsetting to the complete-case analytic sample. Following inspection of primary sampling units (<code>_PSU</code>) and observed stratum–PSU combinations, respondent-level sampling units were specified (<code>ids = ~1</code>). To handle single-PSU strata during variance estimation, lonely-PSU variance adjustments were enabled (<code>adjust</code> and domain adjustment options).</p>
+<p>Survey-weighted means were calculated to estimate the prevalence of leisure-time physical inactivity and obesity alongside 95% confidence intervals (CIs). Survey-weighted logistic regression models were then fitted to estimate adjusted odds ratios (ORs) and 95% CIs for the association between physical inactivity and obesity, controlling for age group and sex. Separate models including interaction terms (physical inactivity by age group and physical inactivity by sex) were also evaluated to test whether the association varied across demographic subgroups.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>Several methodological limitations should be considered when interpreting these findings:</p>
+<ul>
+<li><p><strong>Cross-sectional design:</strong> Because the BRFSS is an observational, cross-sectional survey, these results identify statistical associations and cannot establish cause-and-effect relationships.</p></li>
+<li><p><strong>Self-reported measures:</strong> Physical activity, height, and weight are self-reported by respondents and may be affected by recall bias or social desirability bias.</p></li>
+<li><p><strong>Scope of physical activity:</strong> The physical inactivity indicator captures leisure-time movement only and does not account for occupational, household, or transportation-related physical activity.</p></li>
+<li><p><strong>Sample representativeness:</strong> Excluding records with missing data (<strong>9.7%</strong> of the filtered sample) may introduce selection bias, and findings do not generalize to Tennessee, which was absent from the analyzed 2024 dataset.</p></li>
+<li><p><strong>Unmeasured confounding:</strong> Adjusting for age group and sex does not account for other potential confounders, such as socioeconomic status, dietary habits, underlying health conditions, or neighborhood access to physical activity resources.</p></li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://www.cdc.gov/brfss/">CDC BRFSS overview</a></li>
+<li><a href="https://www.cdc.gov/brfss/annual_data/annual_data.htm">CDC BRFSS annual survey data</a></li>
+<li><a href="https://cran.r-project.org/package=survey">R <code>survey</code> package</a></li>
+</ul>
 
 
 </section>

@@ -1,32 +1,161 @@
 ---
-title: "Physical Inactivity and Obesity in America"
-subtitle: "Analysis of the 2024 CDC BRFSS"
+title: "Movement Matters"
+subtitle: "Physical Inactivity and Obesity Among U.S. Adults | 2024 BRFSS"
+author: "Caitlin Worline"
+page-layout: article
+toc: true
+toc-depth: 3
 ---
 
 ## Introduction
 
-Physical inactivity and obesity are important public health concerns in the United States.
+Physical inactivity and obesity are important public health concerns in the United States. Regular physical activity supports cardiovascular and metabolic health, while obesity is associated with an increased risk of several chronic conditions, including type 2 diabetes and cardiovascular disease. Understanding how these two measures are related can help identify patterns relevant to health promotion and future research.
 
-This report examines the relationship between leisure-time physical inactivity and obesity among U.S. adults.
+This project uses the **2024 Behavioral Risk Factor Surveillance System (BRFSS)**, a large health survey coordinated by the Centers for Disease Control and Prevention (CDC). BRFSS collects information from adults about health behaviors, health conditions, and preventive care.
 
-### Research Question
+The central research question is:
 
-How is leisure-time physical inactivity associated with obesity among U.S. adults, and does this relationship differ by age and sex?
+> **How is leisure-time physical inactivity associated with obesity among U.S. adults, and does this relationship differ by age and sex?**
+
+In addition to examining the overall difference, this report explores patterns across age groups, sex, and states. It also evaluates whether the association between physical inactivity and obesity remains after accounting for age group and sex.
 
 ## Methods
 
-This study will use data from the 2024 Behavioral Risk Factor Surveillance System (BRFSS).
+### Data source and study population
 
-The analysis will include descriptive statistics,survey-weighted comparisons,and regression analysis.
+The analysis used the 2024 BRFSS public-use survey data. The source file contained **457,670 records**. After restricting the data to the geographic jurisdictions represented in this project, **450,353 respondents** remained. The final complete-case analytic sample included **406,723 adults**, approximately **90.3%** of the geographically restricted sample. The analysis covers **49 states and Washington, D.C.**; Tennessee is not represented in the analyzed data.
+
+### Measures and analysis
+
+Physical inactivity was classified using the BRFSS leisure-time physical activity indicator (`_TOTINDA`). Obesity was defined as a body mass index (BMI) of **30 kg/m² or higher**, using the BRFSS BMI category variable (`_BMI5CAT`). Age group, sex, and state were used to examine differences across population groups and locations.
+
+Analyses were conducted in **R**, using the BRFSS final weight (`_LLCPWT`) and strata (`_STSTR`). The supplied stratum–PSU combinations were unique to respondents. Respondent-level and nested-PSU design specifications produced identical national obesity prevalence, standard error, and design degrees of freedom. Single-PSU strata were handled with the `survey` package’s `survey.lonely.psu = "adjust"` option. The suitability of this variance adjustment for these data remains a methodological limitation. Survey-weighted prevalence estimates and **95% confidence intervals (CIs)** were calculated for the overall population and relevant subgroups. A 95% CI provides a range of plausible values for the population estimate, accounting for sampling uncertainty.
+
+Survey-weighted prevalence estimates and 95% confidence intervals (CIs)—which provide a plausible range of values for the true population parameter—were calculated overall and across demographic subgroups. Survey-weighted logistic regression was then used to estimate adjusted **odds ratios** (**ORs**) and 95% CIs for the association between physical inactivity and obesity after controlling for age group and sex. An OR greater than 1.0 indicates higher odds of obesity compared with the physically active reference group (note that odds ratios are not equivalent to prevalence or risk ratios). Separate interaction models evaluated whether this association varied by age group or sex, using Wald tests to assess interaction terms.
+
+*Further details on data acquisition, cleaning rules, variable coding, survey specifications, and limitations are available on the **About the Data** page.*
 
 ## Results
 
-*Results and visualizations will be added after the dataset has been cleaned and analyzed.*
+### National prevalence of physical inactivity and obesity
 
-### Obesity Prevalence by Physical Activity
+The survey-weighted prevalence of **physical inactivity was 21.7%** (95% CI: 21.4%–22.0%). The estimated prevalence of **obesity was 33.1%** (95% CI: 32.8%–33.4%). These estimates describe different characteristics of the adult population and should not be interpreted as mutually exclusive groups.
 
-*Figure 1 will appear here.*
+| Health measure      | Estimated prevalence | 95% confidence interval |
+|:--------------------|---------------------:|:------------------------|
+| Physical inactivity |                21.7% | 21.4%–22.0%             |
+| Obesity             |                33.1% | 32.8%–33.4%             |
 
-### Differences Across Age Groups
+: **Table 1.** Survey-weighted national prevalence estimates among adults in the 2024 BRFSS analytic sample.
 
-*Figure 2 will appear here.*
+### Obesity prevalence by physical activity status
+
+Obesity prevalence differed substantially by physical activity status. Among adults classified as **physically active**, the estimated obesity prevalence was **30.4%** (95% CI: 30.0%–30.8%). Among adults classified as **physically inactive**, it was **42.8%** (95% CI: 42.0%–43.5%). This represents a difference of approximately **12.4 percentage points**.
+
+| Physical activity status | Obesity prevalence | 95% confidence interval |
+|:-------------------------|-------------------:|:------------------------|
+| Physically active        |              30.4% | 30.0%–30.8%             |
+| Physically inactive      |              42.8% | 42.0%–43.5%             |
+
+: **Table 2.** Survey-weighted obesity prevalence by physical activity status.
+
+The interactive figure below allows readers to examine this comparison. The higher prevalence among inactive adults indicates an association between the two measures, but this cross-sectional analysis cannot determine the direction or cause of that relationship.
+
+```{=html}
+<iframe src="figures/figure1_activity.html" title="Interactive obesity prevalence by physical activity status" style="width:100%;height:520px;border:0;" loading="lazy"></iframe>
+```
+
+*Figure 1. Interactive comparison of obesity prevalence by physical activity status. Source: 2024 BRFSS.*
+
+### Differences across age groups
+
+The relationship between activity status and obesity was evident in every age group examined. For example, among adults aged **18–24**, obesity prevalence was **19.7%** for physically active adults and **28.1%** for physically inactive adults. Among adults aged **45–54**, the corresponding estimates were **36.3%** and **48.6%**.
+
+Obesity prevalence among physically inactive adults was highest in the **45–54** group (**48.6%**), followed closely by the **55–64** group (**48.4%**). The difference between inactive and active adults was largest in the **65 and older** group, at approximately **14.4 percentage points**. These patterns show that the size of the activity-related difference is not identical across ages.
+
+| Age group | Physically active | Physically inactive | Difference (percentage points) |
+|:-----------------|-----------------:|-----------------:|-----------------:|
+| 18–24 | 19.7% | 28.1% | 8.4 |
+| 25–34 | 31.6% | 41.4% | 9.8 |
+| 35–44 | 34.8% | 45.1% | 10.3 |
+| 45–54 | 36.3% | 48.6% | 12.3 |
+| 55–64 | 34.6% | 48.4% | 13.8 |
+| 65+ | 25.5% | 39.9% | 14.4 |
+
+: **Table 3.** Survey-weighted obesity prevalence by age group and activity status. Differences are calculated from unrounded estimates; displayed values are rounded.
+
+```{=html}
+<iframe src="figures/figure2_age_activity.html" title="Interactive obesity prevalence by age and activity status" style="width:100%;height:590px;border:0;" loading="lazy"></iframe>
+```
+
+*Figure 2. Interactive obesity prevalence by age group and physical activity status. Source: 2024 BRFSS.*
+
+### Differences by sex
+
+Obesity prevalence among physically active adults was similar for men (**30.3%**) and women (**30.5%**). Among physically inactive adults, obesity prevalence was **40.2% for men** and **44.9% for women**. Consequently, the difference between inactive and active groups was approximately **9.9 percentage points among men** and **14.4 percentage points among women**.
+
+| Sex    | Physically active | Physically inactive |
+|:-------|------------------:|--------------------:|
+| Male   |             30.3% |               40.2% |
+| Female |             30.5% |               44.9% |
+
+: **Table 4.** Survey-weighted obesity prevalence by sex and physical activity status.
+
+```{=html}
+<iframe src="figures/figure3_sex_activity.html" title="Interactive obesity prevalence by sex and activity status" style="width:100%;height:540px;border:0;" loading="lazy"></iframe>
+```
+
+*Figure 3. Interactive obesity prevalence by sex and physical activity status. Source: 2024 BRFSS.*
+
+### Association after accounting for age and sex
+
+To examine whether the association remained after accounting for differences in age group and sex, a survey-weighted logistic regression model was fitted. In that model, **physically inactive adults had 1.70 times the odds of obesity** compared with physically active adults (**adjusted OR = 1.70; 95% CI: 1.64–1.76; p \< 0.001**). This finding indicates that the association persisted after adjustment for the two demographic variables included in the model.
+
+| Comparison                     | Adjusted odds ratio | 95% confidence interval |
+|:----------------------------|-------------------:|:----------------------|
+| Physically inactive vs. active |                1.70 | 1.64–1.76               |
+
+: **Table 5.** Adjusted association between physical inactivity and obesity. The model accounts for age group and sex.
+
+A separate age-interaction model showed evidence that the inactivity association varied across age groups (**Wald F(5, 404340) = 5.83; p \< 0.001**). Age-specific inactivity odds ratios, adjusted for sex, were **1.58** (18–24 years), **1.52** (25–34), **1.53** (35–44), **1.65** (45–54), **1.77** (55–64), and **1.93** (65+). All corresponding 95% confidence intervals excluded 1. These estimates come from the age-interaction model, rather than the single overall adjusted model.
+
+| Age group | Inactivity odds ratio | 95% confidence interval |
+|:----------|----------------------:|:------------------------|
+| 18–24     |                  1.58 | 1.36–1.85               |
+| 25–34     |                  1.52 | 1.37–1.69               |
+| 35–44     |                  1.53 | 1.39–1.69               |
+| 45–54     |                  1.65 | 1.51–1.81               |
+| 55–64     |                  1.77 | 1.64–1.91               |
+| 65+       |                  1.93 | 1.83–2.05               |
+
+: **Table 6.** Age-specific adjusted odds ratios for obesity comparing inactive with active adults.
+
+A separate model examined whether the inactivity–obesity association differed by sex. The **inactivity-by-female interaction OR was 1.22** (95% CI: 1.14–1.31; p \< 0.001), indicating a stronger inactivity association among women than men **on the odds-ratio scale**, after accounting for age group. In this sex-interaction model, the inactivity odds ratio was **1.53 among males** and approximately **1.87 among females** (1.5275 × 1.2229). The overall sex-interaction test was also significant (**Wald F(1, 404344) = 31.19; p \< 0.001**). This result describes a statistical interaction and does not demonstrate a causal or biological difference.
+
+```{=html}
+<iframe src="figures/figure4_odds_ratios.html" title="Interactive adjusted odds ratios for obesity" style="width:100%;height:580px;border:0;" loading="lazy"></iframe>
+```
+
+*Figure 4. Interactive visualization of odds ratios from the saved regression analysis. Interpretation should follow the model and reference categories represented in the figure. Source: 2024 BRFSS.*
+
+### Geographic patterns and interactive exploration
+
+National estimates summarize the overall pattern but may conceal variation between states. The interactive dashboard allows visitors to examine state-level estimates of obesity and physical inactivity, apply age and sex filters, and view available confidence intervals. Some subgroup estimates are not displayed because of sample-size or estimation constraints.
+
+[Explore the interactive U.S. dashboard](explore.qmd).
+
+Since, state estimates can differ in precision, visual differences on the map should not automatically be interpreted as statistically significant. The dashboard is intended for exploratory comparison rather than causal interpretation.
+
+## Conclusion
+
+Using data from the 2024 BRFSS, this project found that **obesity was more prevalent among physically inactive adults (42.8%) than among physically active adults (30.4%)**. The difference was approximately **12.4 percentage points**. The association was present across all examined age groups and both sex categories. Formal interaction tests provided evidence that its strength differed by both age group and sex (both p \< 0.001). In a survey-weighted regression model adjusting for age group and sex, physical inactivity remained associated with higher odds of obesity (adjusted OR = 1.70; 95% CI: 1.64–1.76).
+
+The findings underscore the value of examining physical activity and obesity together in population health data. At the same time, they should be interpreted with care. BRFSS relies on self-reported information, the analysis excludes respondents with missing values on selected measures, and the cross-sectional design cannot establish causation, and the single-PSU variance adjustment requires further methodological confirmation. Other factors—including diet, socioeconomic circumstances, health conditions, and access to opportunities for physical activity—may contribute to the observed relationship.
+
+Overall, **Movement Matters** provides a survey-weighted description of the association between physical inactivity and obesity among U.S. adults, supported by interactive visualizations that allow readers to explore demographic and geographic patterns. The results offer a starting point for further investigation, rather than a determination of why these differences occur.
+
+## References
+
+- Centers for Disease Control and Prevention. [Behavioral Risk Factor Surveillance System (BRFSS)](https://www.cdc.gov/brfss/).
+- Centers for Disease Control and Prevention. [BRFSS Annual Survey Data](https://www.cdc.gov/brfss/annual_data/annual_data.htm).
+- Lumley, T. [*survey*: Analysis of Complex Survey Samples (R package)](https://cran.r-project.org/package=survey).

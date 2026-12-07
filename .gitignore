@@ -47,3 +47,45 @@ rsconnect/
 
 /.quarto/
 **/*.quarto_ipynb
+
+# ==================================================
+# MOVEMENT MATTERS - DATA AND PROJECT PROTECTION
+# ==================================================
+
+# Raw BRFSS data
+*.XPT
+*.xpt
+*.sas7bdat
+
+# Local datasets and statistical results
+/data/
+/results/
+*.rds
+*.RData
+*.rda
+
+# External BRFSS data folders
+/BFRSS Data/
+/BRFSS Data/
+
+# Local review and export files
+/review_export/
+
+# Local temporary and backup files
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# Local environment configuration
+.Rprofile
+
+# Quarto temporary files
+/.quarto/
+*_freeze/
+
+# IMPORTANT:
+# Keep docs/ tracked for GitHub Pages.
+# Keep figures/ tracked for interactive graphics.
+# Keep .R and .qmd files tracked for reproducibility.

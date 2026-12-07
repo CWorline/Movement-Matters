@@ -1,23 +1,101 @@
 ---
 title: "About the Data"
+subtitle: "Acquisition, preparation, exploration, and survey methodology"
+toc: true
 ---
 
-## Data Source
+## Data source and acquisition
 
-The dataset for this project comes from the 2024 Behavioral Risk Factor Surveillance System (BRFSS), conducted by the CDC.
+This report analyzes data from the 2024 Behavioral Risk Factor Surveillance System (BRFSS), a CDC-coordinated, cross-sectional telephone survey of noninstitutionalized U.S. adults aged 18 and older. The public-use annual dataset—containing **457,670 records**—was obtained in SAS transport (.XPT) format from the [CDC BRFSS annual data website](https://www.cdc.gov/brfss/annual_data/annual_data.htm) and imported into R for cleaning and analysis.
 
-## Data Acquisition
+The BRFSS collects self-reported information on health behaviors and chronic conditions, meaning this evaluation relies on observational survey data rather than an experimental design. In addition, the physical activity measure captures leisure-time physical inactivity specifically.
 
-This section will describe how the original dataset was obtained.
+## Geographic Restriction
 
-## Data Cleaning and Preparation
+The original 2024 dataset included records from U.S. states, Washington, D.C., and participating U.S. territories. Records from Puerto Rico, Guam, and the U.S. Virgin Islands were excluded to focus the analysis on U.S. states and Washington, D.C. After applying this geographic filter, **450,353 respondents** remained across **49 states and Washington, D.C.**, with Tennessee excluded as it was not represented in the analyzed 2024 file.
 
-This section will document variable selection, recoding, missing values, and data preparation.
+## Variables selected and recoded
 
-## Exploratory Data Analysis
+Obesity was defined as a body mass index (BMI) of **30.0 kg/m² or greater** based on the BRFSS calculated BMI category. Since BMI is derived from self-reported height and weight, weight classifications may be subject to reporting error.
 
-Exploratory plots and descriptive summaries will be presented here.
+Leisure-time physical inactivity was defined using the BRFSS physical activity indicator and captures leisure-time movement specifically, rather than occupational activity or total daily movement.
 
-## Survey Design
+| Source variable | Use in this project | Preparation |
+|:---|:---|:---|
+| `_TOTINDA` | Leisure-time inactivity | Code 1 → active (0); code 2 → inactive (1); other/missing → NA |
+| `_BMI5CAT` | Obesity | BMI categories 1–3 → not obese (0); category 4 → obese (1); other/missing → NA |
+| `_AGE_G` | Age group | Six categories: 18–24, 25–34, 35–44, 45–54, 55–64, 65+ |
+| `SEXVAR` | Sex | Code 1 → Male; code 2 → Female |
+| `_STATE` | Geography | State FIPS identifier used for geographic restriction and mapping |
+| `_LLCPWT` | Survey weight | Final respondent weight |
+| `_STSTR` | Survey strata | Stratification identifier |
+| `_PSU` | Sampling unit diagnostic | Examined in survey-design diagnostics |
 
-This section will explain the survey weights and design variables used in the analysis.
+## Missing data and analytic sample
+
+Missing and nonclassifiable values were identified and excluded prior to analysis. The final analytic sample retained respondents with complete data for leisure-time physical inactivity, obesity, age group, and sex, along with valid positive survey weights and sampling design variables. Removing **43,630 records** with incomplete information reduced the geographically restricted sample of **450,353** to a final complete-case sample of **406,723 respondents** (**90.3%**).
+
+## Exploratory data analysis
+
+Prior to fitting regression models, the source variables were inspected for response distributions, missing values, age-group composition, and geographic coverage. The summary tables below highlight key data preparation checkpoints and initial descriptive findings.
+
+### Sample preparation
+
+| Processing stage                               | Respondents |
+|:-----------------------------------------------|------------:|
+| Original 2024 BRFSS public-use file            |     457,670 |
+| After excluding participating U.S. territories |     450,353 |
+| Final complete-case analysis sample            |     406,723 |
+
+Overall, **43,630 records** were excluded due to incomplete data, leaving **90.3%** of the geographically restricted sample for complete-case analysis.
+
+### Missingness in key variables
+
+| Measure | Missing or unclassifiable records | Percentage of geographically restricted sample |
+|:---|---:|---:|
+| Physical inactivity | 1,315 | 0.29% |
+| Obesity classification | 43,037 | 9.56% |
+| Both measures | 293 | 0.07% |
+
+*Note: Missingness categories overlap and should not be summed directly; additional eligibility checks for demographic and survey design variables were also applied.*
+
+Missing obesity classifications accounted for the vast majority of exclusions among the primary study measures.
+
+### Initial prevalence comparisons
+
+| Population measure | Survey-weighted prevalence | 95% confidence interval |
+|:---|---:|:---|
+| Leisure-time physical inactivity | 21.7% | 21.4%–22.0% |
+| Obesity | 33.1% | 32.8%–33.4% |
+
+Preliminary comparisons also indicated that obesity prevalence differed noticeably between physically active and inactive adults.
+
+### Geographic and demographic exploration
+
+Prior to modeling, the original age-group and sex categories were inspected to verify response coding and distributions. State FIPS codes were also reviewed after applying the geographic filter to confirm complete coverage across **49 states and Washington, D.C.**
+
+## Survey design and analysis
+
+Complex survey analyses were conducted in R using the `survey` package, incorporating the BRFSS final sampling weight (`_LLCPWT`) and stratification variable (`_STSTR`). To preserve proper variance estimation across domains, the survey design object was constructed on the geographically restricted population before subsetting to the complete-case analytic sample. Following inspection of primary sampling units (`_PSU`) and observed stratum–PSU combinations, respondent-level sampling units were specified (`ids = ~1`). To handle single-PSU strata during variance estimation, lonely-PSU variance adjustments were enabled (`adjust` and domain adjustment options).
+
+Survey-weighted means were calculated to estimate the prevalence of leisure-time physical inactivity and obesity alongside 95% confidence intervals (CIs). Survey-weighted logistic regression models were then fitted to estimate adjusted odds ratios (ORs) and 95% CIs for the association between physical inactivity and obesity, controlling for age group and sex. Separate models including interaction terms (physical inactivity by age group and physical inactivity by sex) were also evaluated to test whether the association varied across demographic subgroups.
+
+## Limitations
+
+Several methodological limitations should be considered when interpreting these findings:
+
+- **Cross-sectional design:** Because the BRFSS is an observational, cross-sectional survey, these results identify statistical associations and cannot establish cause-and-effect relationships.
+
+- **Self-reported measures:** Physical activity, height, and weight are self-reported by respondents and may be affected by recall bias or social desirability bias.
+
+- **Scope of physical activity:** The physical inactivity indicator captures leisure-time movement only and does not account for occupational, household, or transportation-related physical activity.
+
+- **Sample representativeness:** Excluding records with missing data (**9.7%** of the filtered sample) may introduce selection bias, and findings do not generalize to Tennessee, which was absent from the analyzed 2024 dataset.
+
+- **Unmeasured confounding:** Adjusting for age group and sex does not account for other potential confounders, such as socioeconomic status, dietary habits, underlying health conditions, or neighborhood access to physical activity resources.
+
+## References
+
+- [CDC BRFSS overview](https://www.cdc.gov/brfss/)
+- [CDC BRFSS annual survey data](https://www.cdc.gov/brfss/annual_data/annual_data.htm)
+- [R `survey` package](https://cran.r-project.org/package=survey)
