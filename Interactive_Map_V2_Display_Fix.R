@@ -12,7 +12,7 @@ dir.create("figures", showWarnings = FALSE)
 # Step 2: Load subgroup results -------------------------------
 
 dashboard <- readRDS(
-  "results/state_dashboard_v2.rds"
+  "results/state_dashboard_v2_precision_review.rds"
 )
 
 stopifnot(

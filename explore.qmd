@@ -9,14 +9,10 @@ toc: true
 Use the interactive dashboard to explore state-level patterns in obesity and leisure-time physical inactivity. The dashboard is designed for exploring geographic patterns and available subgroup comparisons. Depending on the controls included in the saved dashboard, you may be able to switch measures, select demographic groups, and inspect state estimates. Some smaller subgroups may be suppressed or unavailable.
 
 ```{=html}
-<div style="width:100%;">
-  <iframe
-    src="figures/interactive_us_dashboard_v2.html"
-    title="Interactive U.S. obesity and physical inactivity dashboard"
-    style="width:100%;height:1100px;border:0;display:block;"
-    loading="eager">
-  </iframe>
-</div>
+<iframe src="figures/interactive_us_dashboard_v2.html"
+        title="Interactive U.S. obesity and physical inactivity dashboard"
+        style="width:100%;height:820px;border:0;"
+        loading="lazy"></iframe>
 ```
 
 *Source: 2024 BRFSS. State-level results are exploratory; apparent differences are not necessarily statistically significant.*
