@@ -37,6 +37,21 @@ Leisure-time physical inactivity was defined using the BRFSS physical activity i
 
 Missing and nonclassifiable values were identified and excluded prior to analysis. The final analytic sample retained respondents with complete data for leisure-time physical inactivity, obesity, age group, and sex, along with valid positive survey weights and sampling design variables. Removing **43,630 records** with incomplete information reduced the geographically restricted sample of **450,353** to a final complete-case sample of **406,723 respondents** (**90.3%**).
 
+## Missing Values in Key Variables
+
+**Table A3. Missing Values in Key Study Variables Among Geographically Eligible BRFSS Respondents, 2024.**
+
+| Measure | Missing or unclassifiable records | Percentage of geographically restricted sample |
+|:-----------------------|-----------------------:|-----------------------:|
+| Physical inactivity | 1,309 | 0.29% |
+| Obesity classification | 42,611 | 9.46% |
+| Both measures | 290 | 0.06% |
+| Missing either measure (unique records) | 43,630 | 9.69% |
+
+: *Note:* Percentages use the geographically restricted sample (N = 450,353) as the denominator. Missing values categories overlap and should not be summed directly. The number missing either measure is calculated as 1,309 + 42,611 − 290 = 43,630; subtracting this from 450,353 yields the final analytical sample of 406,723.
+
+Missing obesity classifications accounted for the majority of exclusions among the primary study measures (42,611 records; 9.46%). Physical inactivity had substantially less missing values (1,309 records; 0.29%). After accounting for respondents missing both measures, 43,630 unique respondents were excluded, leaving 406,723 complete cases for analysis.
+
 ## Exploratory data analysis
 
 Prior to fitting regression models, the source variables were inspected for response distributions, missing values, age-group composition, and geographic coverage. The summary tables below highlight key data preparation checkpoints and initial descriptive findings.
@@ -55,21 +70,6 @@ The original 2024 Behavioral Risk Factor Surveillance System (BRFSS) dataset con
 | **Final complete-case analytical sample**      | **406,723** |
 
 *Note:* The exclusion count refers to unique respondents missing at least one of the two primary measures. It is not the sum of the separate missing values count because some respondents were missing both measures.
-
-## Missing Values in Key Variables
-
-**Table A3. Missing Values in Key Study Variables Among Geographically Eligible BRFSS Respondents, 2024.**
-
-| Measure | Missing or unclassifiable records | Percentage of geographically restricted sample |
-|:-----------------------|-----------------------:|-----------------------:|
-| Physical inactivity | 1,309 | 0.29% |
-| Obesity classification | 42,611 | 9.46% |
-| Both measures | 290 | 0.06% |
-| Missing either measure (unique records) | 43,630 | 9.69% |
-
-: *Note:* Percentages use the geographically restricted sample (N = 450,353) as the denominator. Missing values categories overlap and should not be summed directly. The number missing either measure is calculated as 1,309 + 42,611 − 290 = 43,630; subtracting this from 450,353 yields the final analytical sample of 406,723.
-
-Missing obesity classifications accounted for the majority of exclusions among the primary study measures (42,611 records; 9.46%). Physical inactivity had substantially less missing values (1,309 records; 0.29%). After accounting for respondents missing both measures, 43,630 unique respondents were excluded, leaving 406,723 complete cases for analysis.
 
 ### Initial prevalence comparisons
 
@@ -96,13 +96,13 @@ Survey-weighted means were calculated to estimate the prevalence of leisure-time
 
 Several methodological limitations should be considered when interpreting these findings:
 
-- **Cross-sectional design:** Because the BRFSS is an observational, cross-sectional survey, these results identify statistical associations and cannot establish cause-and-effect relationships.
+- **Cross-sectional design:** The BRFSS is an observational, cross-sectional survey, these results identify statistical associations and cannot establish cause-and-effect relationships.
 
 - **Self-reported measures:** Physical activity, height, and weight are self-reported by respondents and may be affected by recall bias or social desirability bias.
 
 - **Scope of physical activity:** The physical inactivity indicator captures leisure-time movement only and does not account for occupational, household, or transportation-related physical activity.
 
-- **Sample representativeness:** Excluding records with missing data (**9.7%** of the filtered sample) may introduce selection bias, and findings do not generalize to Tennessee, which was absent from the analyzed 2024 dataset.
+- **Sample representatives:** Excluding records with missing data (**9.7%** of the filtered sample) may introduce selection bias, and findings do not generalize to Tennessee, which was absent from the analyzed 2024 dataset.
 
 - **Unmeasured confounding:** Adjusting for age group and sex does not account for other potential confounders, such as socioeconomic status, dietary habits, underlying health conditions, or neighborhood access to physical activity resources.
 
