@@ -11,11 +11,9 @@ website:
     background: "#142B42"
     foreground: "#FFFFFF"
     left:
-      - text: "Research Report"
-        href: index.qmd
-      - text: "Explore the Data"
-        href: explore.qmd
       - text: "About the Data"
+        href: explore.qmd
+      - text: "Explore the Data"
         href: about.qmd
 
 format:
