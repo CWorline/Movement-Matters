@@ -6,15 +6,15 @@ toc: true
 
 ## Data source and acquisition
 
-This report analyzes data from the 2024 Behavioral Risk Factor Surveillance System (BRFSS), a CDC-coordinated, cross-sectional telephone survey of noninstitutionalized U.S. adults aged 18 and older. The public-use annual dataset—containing **457,670 records**—was obtained in SAS transport (.XPT) format from the [CDC BRFSS annual data website](https://www.cdc.gov/brfss/annual_data/annual_data.htm) and imported into R for cleaning and analysis.
+This report analyzes data from the 2024 Behavioral Risk Factor Surveillance System (BRFSS), a CDC-coordinated, cross-sectional telephone survey of non-institutionalized U.S. adults aged 18 and older. The public-use annual dataset—containing **457,670 records**—was obtained in SAS transport (.XPT) format from the [CDC BRFSS annual data website](https://www.cdc.gov/brfss/annual_data/annual_data.htm) and imported into R for cleaning and analysis.
 
 The BRFSS collects self-reported information on health behaviors and chronic conditions, meaning this evaluation relies on observational survey data rather than an experimental design. In addition, the physical activity measure captures leisure-time physical inactivity specifically.
 
-## Geographic Restriction
+## Geographic Restriction and Demographic Review
 
-The original 2024 dataset included records from U.S. states, Washington, D.C., and participating U.S. territories. Records from Puerto Rico, Guam, and the U.S. Virgin Islands were excluded to focus the analysis on U.S. states and Washington, D.C. After applying this geographic filter, **450,353 respondents** remained across **49 states and Washington, D.C.**, with Tennessee excluded as it was not represented in the analyzed 2024 file.
+The original 2024 dataset included respondents from U.S. states, Washington, D.C., and participating U.S. territories. Records from Puerto Rico, Guam, and the U.S. Virgin Islands were excluded using state FIPS codes to focus the analysis on U.S. states and Washington, D.C. After applying this geographic restriction, 450,353 respondents remained across 49 states and Washington, D.C., with Tennessee excluded because it was not represented in the analyzed 2024 file. Following the restriction, age-group categories, sex categories, and state FIPS codes were reviewed to verify response coding, assess distributions, and confirm geographic coverage before proceeding with the analysis.
 
-## Variables selected and recorded
+## Variables Selected & Recoded
 
 Obesity was defined as a body mass index (BMI) of **30.0 kg/m² or greater** based on the BRFSS calculated BMI category. Since BMI is derived from self-reported height and weight, weight classifications may be subject to reporting error.
 
@@ -33,15 +33,15 @@ Leisure-time physical inactivity was defined using the BRFSS physical activity i
 | `_STSTR` | Survey strata | Stratification identifier |
 | `_PSU` | Sampling unit diagnostic | Examined in survey-design diagnostics |
 
-## Missing data and analytic sample
+## Missing Data & Analytic Sample
 
-Missing and nonclassifiable values were identified and excluded prior to analysis. The final analytic sample retained respondents with complete data for leisure-time physical inactivity, obesity, age group, and sex, along with valid positive survey weights and sampling design variables. Removing **43,630 records** with incomplete information reduced the geographically restricted sample of **450,353** to a final complete-case sample of **406,723 respondents** (**90.3%**).
+Missing and unclassified values were identified and excluded prior to analysis. The final analytic sample retained respondents with complete data for leisure-time physical inactivity, obesity, age group, and sex, along with valid positive survey weights and sampling design variables. Removing **43,630 records** with incomplete information reduced the geographically restricted sample of **450,353** to a final complete-case sample of **406,723 respondents** (**90.3%**).
 
 ## Missing Values in Key Variables
 
-**Table A3. Missing Values in Key Study Variables Among Geographically Eligible BRFSS Respondents, 2024.**
+**Table A2. Missing Values in Key Study Variables Among Geographically Eligible BRFSS Respondents, 2024.**
 
-| Measure | Missing or unclassifiable records | Percentage of geographically restricted sample |
+| Measure | Missing or unclassified records | Percentage of geographically restricted sample |
 |:-----------------------|-----------------------:|-----------------------:|
 | Physical inactivity | 1,309 | 0.29% |
 | Obesity classification | 42,611 | 9.46% |
@@ -58,16 +58,16 @@ Prior to fitting regression models, the source variables were inspected for resp
 
 ### Sample Selection
 
-The original 2024 Behavioral Risk Factor Surveillance System (BRFSS) dataset contained 457,670 respondents. After applying the geographic restrictions for this analysis, 450,353 respondents remained. Records missing or unclassifiable on either primary study measure—leisure-time physical inactivity or obesity classification—were excluded from the complete-case analysis.
+The original 2024 Behavioral Risk Factor Surveillance System (BRFSS) dataset contained 457,670 respondents. After applying the geographic restrictions for this analysis, 450,353 respondents remained. Records missing or unclassified on either primary study measure—leisure-time physical inactivity or obesity classification—were excluded from the complete-case analysis.
 
-**Table A2. Sample Selection and Final Analytical Sample for the 2024 BRFSS**
+**Table A3. Sample Selection and Final Analytic Sample for the 2024 BRFSS**
 
 | Data-cleaning stage                            | Respondents |
 |:-----------------------------------------------|------------:|
 | Original 2024 BRFSS dataset                    |     457,670 |
 | After geographic restrictions                  |     450,353 |
 | Excluded due to missing either primary measure |      43,630 |
-| **Final complete-case analytical sample**      | **406,723** |
+| **Final complete-case analytic sample**        | **406,723** |
 
 *Note:* The exclusion count refers to unique respondents missing at least one of the two primary measures. It is not the sum of the separate missing values count because some respondents were missing both measures.
 
@@ -81,10 +81,6 @@ The original 2024 Behavioral Risk Factor Surveillance System (BRFSS) dataset con
 | Obesity | 33.1% | 32.8%–33.4% |
 
 Preliminary comparisons also indicated that obesity prevalence differed noticeably between physically active and inactive adults.
-
-### Geographic and demographic exploration
-
-Prior to modeling, the original age-group and sex categories were inspected to verify response coding and distributions. State FIPS codes were also reviewed after applying the geographic filter to confirm complete coverage across **49 states and Washington, D.C.**
 
 ## Survey design and analysis
 
