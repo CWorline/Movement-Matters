@@ -12,9 +12,9 @@ website:
     foreground: "#FFFFFF"
     left:
       - text: "About the Data"
-        href: explore.qmd
-      - text: "Explore the Data"
         href: about.qmd
+      - text: "Explore the Data"
+        href: explore.qmd
 
 format:
   html:
